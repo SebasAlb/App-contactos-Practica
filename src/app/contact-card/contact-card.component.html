@@ -1,0 +1,23 @@
+<h2>Lista de Contactos</h2>
+<ul *ngIf="contactData.length > 0; else emptyMessage">
+    <li *ngFor="let contact of contactData">
+        <h3>{{ contact.name }} {{ contact.surname }}</h3>
+        <p>Email: {{ contact.email }}</p>
+        <p [ngClass]="{
+            'contact-active': contact.status === 'Activo',
+            'contact-inactive': contact.status === 'Inactivo'
+        }">Estado: {{ contact.status | stateFormat }}</p>
+        <p>Fecha de creación: {{ contact.date }}</p>
+        <button (click)="changeState(contact.email)">
+            Cambiar a {{ contact.status === 'Activo' ? 'Inactivo' : 'Activo' }}
+        </button> 
+    </li>
+</ul>
+
+<ng-template #emptyMessage>
+    <div class="empty-message">
+        <p>No hay contactos disponibles.</p>
+    </div>
+</ng-template>
+
+    

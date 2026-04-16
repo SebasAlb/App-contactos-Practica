@@ -1,0 +1,12 @@
+.contact-active {
+    color: green;
+    font-weight: bold;
+    border-left: 5px solid green;
+}
+
+.contact-inactive {
+    color: gray;
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
