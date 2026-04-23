@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { Contact } from '../interface/contact.interface';
 import { ContactCardComponent } from '../contact-card/contact-card.component';
+import { ContactDetailComponent } from '../contact-detail/contact-detail.component';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-contact-list',
   standalone: true,
-  imports: [ContactCardComponent],
+  imports: [ContactCardComponent, ContactDetailComponent, NgIf],
   templateUrl: './contact-list.component.html',
   styleUrl: './contact-list.component.css'
 })
@@ -51,7 +53,9 @@ export class ContactListComponent {
   readonly contactData: Contact[] = [];
   */
 
-  changeState(email: string){
+  selectedContact: Contact | null = null;
+
+  changeState(email: string) {
     this.contactData = this.contactData.map(contact => {
       if (contact.email === email) {
         return {
@@ -61,5 +65,15 @@ export class ContactListComponent {
       }
       return contact;
     });
+  }
+
+  // Función para abrir el detalle
+  openDetail(contact: Contact) {
+    this.selectedContact = contact;
+  }
+
+  // Función para cerrar y "devolver" la nota al tablero
+  closeDetail() {
+    this.selectedContact = null;
   }
 }

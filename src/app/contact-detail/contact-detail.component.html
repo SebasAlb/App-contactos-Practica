@@ -1,0 +1,20 @@
+<div class="overlay" (click)="onClose()">
+  @if (contact) {
+    <div class="detail-card" (click)="$event.stopPropagation()">
+      <span class="status-stamp" [ngClass]="contact.status === 'Activo' ? 'active' : 'inactive'">
+        {{ contact.status | stateFormat }}
+      </span>
+      
+      <h2>{{ contact.name }} {{ contact.surname }}</h2>
+      
+      <div class="content">
+        <p><strong>📧 Email:</strong> {{ contact.email }}</p>
+        <p><strong>📅 Registro:</strong> {{ contact.date }}</p>
+        <p><strong>🆔 ID:</strong> #{{ contact.email.split('@')[0] }}</p>
+        <p class="note-text">Información completa extraída del tablero.</p>
+      </div>
+
+      <button class="btn-back" (click)="onClose()">Volver al tablero (Cerrar)</button>
+    </div>
+  }
+</div>

@@ -1,5 +1,32 @@
-<h3>App de Contactos</h3>
-<hr>
+<div class="dashboard">
+  <h2>Gestor de Contactos</h2>
 
-<app-contact-card [contactData]=contactData
-(stateChange)="changeState($event)"></app-contact-card>   
+  <div class="status-info">
+    @switch (contactData.length) {
+      @case (0) { <p>El tablero está vacío.</p> }
+      @case (5) { <p>📌 Tienes el tablero lleno (5/5)</p> }
+      @default { <p>📌 Tienes {{ contactData.length }} notas en el tablero.</p> }
+    }
+  </div>
+
+  <div class="cards-container">
+    @for (item of contactData; track item.email) {
+      <app-contact-card 
+        [contact]="item" 
+        (stateChange)="changeState($event)"
+        (selectContact)="openDetail($event)">
+      </app-contact-card>
+    } @empty {
+      <div class="empty-message">
+        <p>No hay contactos disponibles.</p>
+      </div>
+    }
+  </div>
+
+  @if (selectedContact) {
+    <app-contact-detail 
+      [contact]="selectedContact" 
+      (close)="closeDetail()">
+    </app-contact-detail>
+  }
+</div>

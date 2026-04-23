@@ -1,1 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  background-color: #e0e0e0; /* Un gris claro o beige para simular una pared */
+  margin: 0;
+  padding: 0;
+}

@@ -1,12 +1,229 @@
-.contact-active {
-    color: green;
-    font-weight: bold;
-    border-left: 5px solid green;
+@import url("https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Inter:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Quicksand:wght@400;600&display=swap");
+
+/* Contenedor del tablero - El fondo de corcho */
+.dashboard {
+  background-color: #f1e4d3; /* Color base tipo corcho */
+  background-image:
+    radial-gradient(#b8a07c 1px, transparent 1px),
+    radial-gradient(#b8a07c 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    10px 10px; /* Un patrón de puntos sutil */
+  min-height: 100vh;
+  padding: 40px 20px;
+  border: 15px solid #5d4037; /* Color madera oscura */
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.5),
+    /* Sombra interna para profundidad */ 0 10px 30px rgba(0, 0, 0, 0.3); /* Sombra externa para que resalte de la pared */
+
+  margin: 20px; /* Separación de los bordes de la pantalla */
+  padding: 40px 20px;
+  position: relative;
 }
 
-.contact-inactive {
-    color: gray;
-    text-decoration: line-through;
-    opacity: 0.6;
+/* El título principal estilizado */
+h2 {
+  font-family:
+    "Reenie Beanie", cursive, sans-serif; /* Fuente tipo manuscrito */
+  font-size: 3rem;
+  color: #333;
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
+.button-group {
+  display: flex;
+  gap: 10px; /* Espacio entre botones */
+  justify-content: space-between;
+}
+
+/* Contenedor de las notas - Flexbox para acomodarlas */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 0;
+}
+
+/* La Nota Adhesiva (Sticky Note) */
+.card {
+  background: #fffd9c; /* Color amarillo clásico de post-it */
+  width: 250px;
+  min-height: 250px;
+  padding: 20px;
+  border-radius: 2px; /* Bordes muy poco redondeados */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2); /* Sombra pesada */
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Para el efecto de "chincheta" */
+  border-bottom-right-radius: 60px 5px; /* Efecto de esquina doblada */
+  overflow: visible; /* Para que la chincheta salga */
+}
+
+/* El efecto de "Pin" (Chincheta) - Un elemento falso antes de la tarjeta */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(
+    circle at 5px 5px,
+    #ff5252,
+    #b71c1c
+  ); /* Efecto 3D */
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+/* Rotación aleatoria para cada nota */
+.card:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.card:nth-child(odd) {
+  transform: rotate(-3deg);
+}
+
+.card:nth-child(3n) {
+  transform: rotate(1deg);
+}
+
+/* Efecto hover: se "levanta" */
+.card:hover {
+  transform: scale(1.05) rotate(0deg); /* Se endereza y agranda */
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.3);
+  z-index: 5; /* Pasa al frente */
+}
+
+/* Cabecera de la nota - Sin bordes y más limpia */
+.card-header {
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-family: "Reenie Beanie", cursive, sans-serif;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+/* El cuerpo de la nota - Con líneas tipo papel */
+.card-body p {
+  font-family: "Quicksand", sans-serif;
+  color: #2c3e50;
+  margin: 0;
+  padding-left: 10px;
+  font-family: "Quicksand", sans-serif; /* Fuente circular y suave */
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 25px;
+  background: transparent; /* Quitamos el fondo blanco si lo tenía */
+}
+
+.card-body p {
+  margin: 0;
+  padding-left: 10px;
+  font-family:
+    "Inter", sans-serif; /* Usamos una sans-serif limpia para el texto */
+  font-size: 0.85rem;
+  color: #333;
+  line-height: 25px; /* Debe coincidir con el espaciado de las líneas */
+}
+
+/* El pie de la nota */
+.card-footer {
+  padding: 10px 0 0 0;
+  border: none;
+  background: transparent;
+  margin-top: auto;
+}
+
+/* Botón estilizado como etiqueta o cinta */
+.btn-toggle {
+  font-family: "Quicksand", sans-serif;
+  letter-spacing: 0.5px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: #333; /* Color oscuro */
+  color: white;
+  transition: opacity 0.3s;
+  font-size: 0.9rem;
+}
+
+.btn-toggle:hover {
+  opacity: 0.8;
+}
+
+/* Indicadores de estado - Mantenerlos, pero más pequeños */
+.status-pill {
+  position: absolute;
+  top: 15px;
+  right: 10px;
+  font-family: "Reenie Beanie", cursive; /* Fuente manuscrita para el sello */
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  transform: rotate(15deg); /* Inclinación de sello */
+  transition: color 0.3s ease;
+  z-index: 2;
+}
+
+/* Colores dinámicos para el sello */
+.active {
+  color: #2d7a43; /* Verde bosque (parece tinta) */
+  border: 2px solid #2d7a43;
+  padding: 2px 8px;
+  border-radius: 5px;
+  opacity: 0.8;
+}
+
+.inactive {
+  color: #b02a37; /* Rojo vino */
+  border: 2px solid #b02a37;
+  padding: 2px 8px;
+  border-radius: 5px;
+  opacity: 0.8;
+}
+
+.btn-action {
+  background-color: #333;
+  color: white;
+}
+
+.btn-action:hover {
+  background-color: #555;
+  transform: translateY(-1px);
+}
+
+/* Botón secundario (Detalle) - Podría ser un tono gris o el mismo pero con borde */
+.btn-secondary {
+  background-color: #5d4037; /* Tono madera para combinar con el marco */
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #795548;
+}

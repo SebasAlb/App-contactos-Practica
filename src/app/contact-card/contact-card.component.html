@@ -1,23 +1,29 @@
-<h2>Lista de Contactos</h2>
-<ul *ngIf="contactData.length > 0; else emptyMessage">
-    <li *ngFor="let contact of contactData">
-        <h3>{{ contact.name }} {{ contact.surname }}</h3>
-        <p>Email: {{ contact.email }}</p>
-        <p [ngClass]="{
-            'contact-active': contact.status === 'Activo',
-            'contact-inactive': contact.status === 'Inactivo'
-        }">Estado: {{ contact.status | stateFormat }}</p>
-        <p>Fecha de creación: {{ contact.date }}</p>
-        <button (click)="changeState(contact.email)">
-            Cambiar a {{ contact.status === 'Activo' ? 'Inactivo' : 'Activo' }}
-        </button> 
-    </li>
-</ul>
+<div class="card">
+  <div class="card-header">
+    <h3>{{ contact.name }} {{ contact.surname }}</h3>
+    <span [ngClass]="{
+        'status-pill': true,
+        'active': contact.status === 'Activo',
+        'inactive': contact.status === 'Inactivo'
+      }">
+      {{ contact.status | stateFormat }}
+    </span>
+  </div>
 
-<ng-template #emptyMessage>
-    <div class="empty-message">
-        <p>No hay contactos disponibles.</p>
+  <div class="card-body">
+    <p><strong>📧 Email:</strong> {{ contact.email }}</p>
+    <p><strong>📅 Creado:</strong> {{ contact.date }}</p>
+  </div>
+
+  <div class="card-footer">
+    <div class="button-group">
+      <button (click)="changeState()" class="btn-action">
+        {{ contact.status === "Activo" ? "Desactivar" : "Activar" }}
+      </button>
+
+      <button (click)="viewDetail()" class="btn-action btn-secondary">
+        🔍 Detalle
+      </button>
     </div>
-</ng-template>
-
-    
+  </div>
+</div>
